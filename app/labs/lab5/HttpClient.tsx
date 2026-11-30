@@ -18,6 +18,7 @@ export default function HttpClient() {
   }, []);
   return (
     <div>
+      <h4>Requesting on Click</h4>
       <button type="button" onClick={fetchWelcomeOnClick}>Fetch Welcome</button>
       <p>Response from server: <b>{welcomeOnClick}</b></p>
 

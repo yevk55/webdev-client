@@ -7,5 +7,10 @@ export default function HelloRoute() {
   useEffect(() => {
     client.fetchHello().then(setHello);
   }, []);
-  return <p>{hello.message}</p>;
+  return (
+    <div>
+      <h4>Hello Route Handler</h4>
+      <p>{hello.message}</p>
+    </div>
+  );
 }

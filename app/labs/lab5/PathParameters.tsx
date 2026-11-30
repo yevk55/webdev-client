@@ -8,6 +8,7 @@ export default function PathParameters() {
   const [b, setB] = useState("23");
   return (
     <div>
+      <h4>Path Parameters</h4>
 
       <input className="rounded border" value={a} onChange={(e) => setA(e.target.value)} />
       <input className="rounded border" value={b} onChange={(e) => setB(e.target.value)} />

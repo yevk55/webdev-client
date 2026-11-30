@@ -40,6 +40,7 @@ export default function CalculatorNextWebApiClient() {
   }, [operation]);
   return (
     <div>
+      <h4>Calculator Web API</h4>
       <input className="rounded border" value={a} onChange={(e) => setA(e.target.value)} />
       <input className="rounded border" value={b} onChange={(e) => setB(e.target.value)} />
       <select value={operation} onChange={(e) => setOperation(e.target.value)}>

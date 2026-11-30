@@ -44,6 +44,7 @@ export default function WorkingWithRemoteObjects()
                 href={`${MODULE_API_URL}/name`}>
                 Get Module Name
             </a>
+            <h4>Modifying Properties</h4>
             <a id="wd-update-assignment-title"
             href={`${ASSIGNMENT_API_URL}/title/${assignment.title}`}>
             Update Title

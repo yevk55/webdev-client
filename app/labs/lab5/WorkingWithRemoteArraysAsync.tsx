@@ -41,6 +41,7 @@ const updateTodo = async (todo: any) => {
 useEffect(() => { fetchTodos(); }, []);
 return (
   <div>
+<h4>Working with Arrays Asynchronously</h4>
 <FaPlusCircle onClick={createNewTodo} id="wd-create-todo"
   className="cursor-pointer text-green-600" />
 <FaPlusCircle onClick={postNewTodo} id="wd-post-todo"

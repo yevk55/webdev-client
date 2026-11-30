@@ -8,6 +8,7 @@ export default function QueryParameters() {
   const [b, setB] = useState("23");
   return (
     <div>
+      <h4>Query Parameters</h4>
       <input className="rounded border" value={a} onChange={(e) => setA(e.target.value)} />
       <input className="rounded border" value={b} onChange={(e) => setB(e.target.value)} />
       <a id="wd-query-parameter-add" className="rounded bg-blue-600 text-white"
