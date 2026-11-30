@@ -6,6 +6,8 @@ import WorkingWithRemoteArrays from "./WorkingWithRemoteArrays";
 import HttpClient from "./HttpClient";
 import WorkingWithRemoteObjectsAsynchronously from "./WorkingWithRemoteObjectsAsync";
 import WorkingWithRemoteArraysAsynchronously from "./WorkingWithRemoteArraysAsync";
+import HelloRoute from "./HelloRoute";
+import CalculatorNextWebApiClient from "./Calculator";
 
 export default function Lab5() {
   return (
@@ -21,6 +23,8 @@ export default function Lab5() {
       <HttpClient />
       <WorkingWithRemoteObjectsAsynchronously />
       <WorkingWithRemoteArraysAsynchronously />
+      <HelloRoute />
+      <CalculatorNextWebApiClient />
     </div>
   );
 }
