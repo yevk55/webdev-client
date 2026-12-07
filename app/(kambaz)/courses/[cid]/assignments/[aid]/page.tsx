@@ -10,10 +10,11 @@ export default function AssignmentEditor() {
   const [assignment, setAssignment] = useState<any>({});
   useEffect(() => {
     const load = async () => {
-      setAssignment(await client.findAssignmentById(String(aid)));
+      const assignments = await client.findAssignmentsForCourse(String(cid));
+      setAssignment(assignments.find((a: { _id: string }) => a._id === aid) ?? {});
     };
     load();
-  }, [aid]);
+  }, [cid, aid]);
   const onSave = async () => {
     await client.updateAssignment(assignment);
     router.push(`/courses/${cid}/assignments`);

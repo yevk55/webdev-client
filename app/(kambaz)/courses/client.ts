@@ -65,10 +65,6 @@ export const findAssignmentsForCourse = async (courseId: string) => {
   const response = await axios.get(`${COURSES_API}/${courseId}/assignments`);
   return response.data;
 };
-export const findAssignmentById = async (assignmentId: string) => {
-  const { data } = await axios.get(`${ASSIGNMENTS_API}/${assignmentId}`);
-  return data;
-};
 export const createAssignmentForCourse = async (courseId: string, assignment: unknown) => {
   const response = await axios.post(`${COURSES_API}/${courseId}/assignments`, assignment);
   return response.data;
