@@ -60,3 +60,24 @@ export const findUsersForCourse = async (courseId: string) => {
   const response = await axios.get(`${COURSES_API}/${courseId}/users`);
   return response.data;
 };
+const ASSIGNMENTS_API = `${HTTP_SERVER}/api/assignments`;
+export const findAssignmentsForCourse = async (courseId: string) => {
+  const response = await axios.get(`${COURSES_API}/${courseId}/assignments`);
+  return response.data;
+};
+export const findAssignmentById = async (assignmentId: string) => {
+  const { data } = await axios.get(`${ASSIGNMENTS_API}/${assignmentId}`);
+  return data;
+};
+export const createAssignmentForCourse = async (courseId: string, assignment: unknown) => {
+  const response = await axios.post(`${COURSES_API}/${courseId}/assignments`, assignment);
+  return response.data;
+};
+export const deleteAssignment = async (assignmentId: string) => {
+  const response = await axios.delete(`${ASSIGNMENTS_API}/${assignmentId}`);
+  return response.data;
+};
+export const updateAssignment = async (assignment: { _id: string }) => {
+  const { data } = await axios.put(`${ASSIGNMENTS_API}/${assignment._id}`, assignment);
+  return data;
+};

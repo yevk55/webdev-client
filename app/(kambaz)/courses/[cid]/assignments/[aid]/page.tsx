@@ -1,20 +1,31 @@
+"use client";
 import Link from "next/link";
-import * as db from "../../../../database";
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import * as client from "../../../client";
 
-export default async function AssignmentEditor({
-  params,
-}: {
-  params: Promise<{ cid: string; aid: string }>;
-}) {
-  const { cid, aid } = await params;
-  const assignment = db.assignments.find((a) => a._id === aid);
+export default function AssignmentEditor() {
+  const { cid, aid } = useParams();
+  const router = useRouter();
+  const [assignment, setAssignment] = useState<any>({});
+  useEffect(() => {
+    const load = async () => {
+      setAssignment(await client.findAssignmentById(String(aid)));
+    };
+    load();
+  }, [aid]);
+  const onSave = async () => {
+    await client.updateAssignment(assignment);
+    router.push(`/courses/${cid}/assignments`);
+  };
   return (
     <div id="wd-assignments-editor">
       <label htmlFor="wd-name">Assignment Name</label>
       <br />
       <input
         id="wd-name"
-        defaultValue={assignment?.title ?? ""}
+        value={assignment.title ?? ""}
+        onChange={(e) => setAssignment({ ...assignment, title: e.target.value })}
         className="mb-3 w-full rounded border border-neutral-300 px-3 py-1.5 text-sm"
       />
 
@@ -24,7 +35,8 @@ export default async function AssignmentEditor({
 
       <textarea
         id="wd-description"
-        defaultValue={assignment?.description ?? ""}
+        value={assignment.description ?? ""}
+        onChange={(e) => setAssignment({ ...assignment, description: e.target.value })}
         className="mb-3 w-full rounded border border-neutral-300 px-3 py-1.5 text-sm"
       />
 
@@ -39,7 +51,8 @@ export default async function AssignmentEditor({
             <td>
               <input
                 id="wd-points"
-                defaultValue={assignment?.points ?? 100}
+                value={assignment.points ?? ""}
+                onChange={(e) => setAssignment({ ...assignment, points: e.target.value })}
                 className="rounded border border-neutral-300 px-3 py-1.5 text-sm"
               />
             </td>
@@ -129,7 +142,8 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-due-date"
-                defaultValue={assignment?.due}
+                value={assignment.due ?? ""}
+                onChange={(e) => setAssignment({ ...assignment, due: e.target.value })}
                 className="rounded border border-neutral-300 px-3 py-1.5 text-sm"
               />
               <br />
@@ -140,7 +154,8 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-available-from"
-                defaultValue={assignment?.available}
+                value={assignment.available ?? ""}
+                onChange={(e) => setAssignment({ ...assignment, available: e.target.value })}
                 className="rounded border border-neutral-300 px-3 py-1.5 text-sm"
               />
               <br />
@@ -151,7 +166,8 @@ export default async function AssignmentEditor({
               <input
                 type="date"
                 id="wd-available-until"
-                defaultValue={assignment?.due}
+                value={assignment.due ?? ""}
+                onChange={(e) => setAssignment({ ...assignment, due: e.target.value })}
                 className="rounded border border-neutral-300 px-3 py-1.5 text-sm"
               />
             </td>
@@ -173,9 +189,9 @@ export default async function AssignmentEditor({
               <Link href={`/courses/${cid}/assignments`} id="wd-cancel">
                 Cancel
               </Link>{" "}
-              <Link href={`/courses/${cid}/assignments`} id="wd-save">
+              <button type="button" id="wd-save" onClick={onSave}>
                 Save
-              </Link>
+              </button>
             </td>
           </tr>
         </tbody>

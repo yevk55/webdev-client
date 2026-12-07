@@ -1,16 +1,34 @@
+"use client";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
-import * as db from "../../../database";
+import * as client from "../../client";
 
-export default async function Assignments({
-  params,
-}: {
-  params: Promise<{ cid: string }>;
-}) {
-  const { cid } = await params;
-  const assignments = db.assignments.filter(
-    (assignment) => assignment.course === cid,
-  );
+export default function Assignments() {
+  const { cid } = useParams();
+  const courseId = String(cid);
+  const [assignments, setAssignments] = useState<any[]>([]);
+  const fetchAssignments = async () => {
+    setAssignments(await client.findAssignmentsForCourse(courseId));
+  };
+  useEffect(() => {
+    fetchAssignments();
+  }, [courseId]);
+  const onAddAssignment = async () => {
+    await client.createAssignmentForCourse(courseId, {
+      title: "New Assignment",
+      description: "New Description",
+      points: 100,
+      due: "2023-12-15",
+      available: "2023-09-10",
+    });
+    await fetchAssignments();
+  };
+  const onDeleteAssignment = async (assignmentId: string) => {
+    await client.deleteAssignment(assignmentId);
+    await fetchAssignments();
+  };
   return (
     <div id="wd-assignments">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -33,6 +51,7 @@ export default async function Assignments({
           <button
             id="wd-add-assignment"
             type="button"
+            onClick={onAddAssignment}
             className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
           >
             <FaPlus /> Assignment
@@ -53,10 +72,11 @@ export default async function Assignments({
         {assignments.map((assignment) => (
           <AssignmentItem
             key={assignment._id}
-            cid={cid}
+            cid={courseId}
             aid={assignment._id}
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
+            onDelete={() => onDeleteAssignment(assignment._id)}
           />
         ))}
       </ul>
